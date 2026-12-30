@@ -24,6 +24,8 @@ const articlePage = document.getElementById("articlePage");
 const articleContent = document.getElementById("articleContent");
 const backToBlogs = document.getElementById("backToBlogs");
 
+let previousScrollPosition = 0;
+
 if (year) {
   year.textContent = new Date().getFullYear();
 }
@@ -67,7 +69,7 @@ function escapeHtml(value) {
   }[character]));
 }
 
-// Show the normal website
+// Show normal website again
 function showMainPage() {
   homeSection.hidden = false;
   blogsSection.hidden = false;
@@ -75,8 +77,12 @@ function showMainPage() {
   articlePage.hidden = true;
 }
 
-// Open a complete article
+// Open full article
 function openArticle(post) {
+
+  // Remember the current reading position
+  previousScrollPosition = window.scrollY;
+
   const safeImage = post.image_url
     ? `<img src="${escapeHtml(post.image_url)}" alt="${escapeHtml(post.title)}">`
     : "";
@@ -99,36 +105,36 @@ function openArticle(post) {
     </div>
   `;
 
+  // Hide other sections
   homeSection.hidden = true;
   blogsSection.hidden = true;
   projectsSection.hidden = true;
 
+  // Show article only
   articlePage.hidden = false;
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  // Do not automatically scroll to the top
 }
 
 // Go back to blog list
-backToBlogs.addEventListener("click", () => {
+backToBlogs?.addEventListener("click", () => {
   showMainPage();
 
-  blogsSection.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+  // Return to the previous reading position
+  window.scrollTo({
+    top: previousScrollPosition,
+    behavior: "auto"
   });
 });
 
-// Navbar navigation
+// Navbar navigation while reading an article
 document.querySelectorAll('.navbar a[href^="#"]').forEach(link => {
   link.addEventListener("click", event => {
-    const targetId = link.getAttribute("href").substring(1);
-
     if (articlePage.hidden) return;
 
     event.preventDefault();
+
+    const targetId = link.getAttribute("href").substring(1);
 
     showMainPage();
 
@@ -200,11 +206,15 @@ async function loadBlogs() {
     </article>
   `).join("");
 
-  // Make the whole blog card clickable
+  // Make the whole card clickable
   blogGrid.querySelectorAll(".blog-card").forEach(card => {
+
     const openThisPost = () => {
       const post = data[Number(card.dataset.post)];
-      if (post) openArticle(post);
+
+      if (post) {
+        openArticle(post);
+      }
     };
 
     card.addEventListener("click", openThisPost);
@@ -215,6 +225,7 @@ async function loadBlogs() {
         openThisPost();
       }
     });
+
   });
 }
 
