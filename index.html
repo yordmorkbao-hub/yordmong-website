@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vicarinda's personal website, projects and knowledge blog.">
+  <title>Vicarinda | Personal Website</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home">Vicarinda</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#blogs">Blogs</a>
+      <button 
+        id="themeToggle" 
+        class="theme-toggle" 
+        aria-label="Switch colour mode">
+        <i class="ri-moon-line"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="social-links">
+          <a href="https://facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+          <a href="https://youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="ri-youtube-fill"></i></a>
+        </div>
+        <p class="eyebrow">WELCOME TO MY WEBSITE</p>
+        <h1>Vicarinda</h1>
+        <p class="intro">A place where I share what I learn, what I create, and the ideas I discover along the way.</p>
+      </div>
+      <div class="hero-image">
+        <img src="myphoto.HEIC" alt="Vicarinda profile photo" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <section id="blogs" class="content-section section-wrap">
+      <div class="section-heading">
+        <p class="eyebrow">LEARN • THINK • SHARE</p>
+        <h2>My Knowledge</h2>
+        <p>Notes, lessons and ideas that I want to share with everyone.</p>
+      </div>
+      <div id="blogGrid" class="blog-grid">
+        <p class="empty-state">Connect your Supabase project to load your blogs. You can also add your first post from the admin dashboard.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="content-section section-wrap">
+      <div class="section-heading">
+        <p class="eyebrow">WHAT I CREATE</p>
+        <h2>My Projects</h2>
+        <p>A collection of websites and projects I have worked on.</p>
+      </div>
+      <div class="project-grid">
+        
+<article class="project-card">
+    <img src="myphoto.HEIC" alt="Yord Mork Bao project">
+    <div class="project-icon"><i class="ri-computer-line"></i></div>
+    <h3>Yord Mork Bao</h3>
+    <p>Useful software, websites and fonts.</p>
+    <a href="https://yordmorkbao.blogspot.com/" target="_blank" rel="noreferrer">My project <i class="ri-arrow-right-up-line"></i></a>
+</article>
+
+<article class="project-card">
+    <img src="myphoto.HEIC" alt="Hseng Tai project">
+    <div class="project-icon"><i class="ri-lightbulb-line"></i></div>
+    <h3>Hseng Tai</h3>
+    <p>Tai, English and Burmese books.</p>
+    <a href="https://hsengtai.blogspot.com/" target="_blank" rel="noreferrer">My project <i class="ri-arrow-right-up-line"></i></a>
+</article>
+
+<article class="project-card">
+    <img src="myphoto.HEIC" alt="Hseng Tai project">
+    <div class="project-icon"><i class="ri-music-2-line"></i></div>
+    <h3>Hseng Tai</h3>
+    <p>Tai, English and Burmese books.</p>
+    <a href="https://hsengtai.blogspot.com/" target="_blank" rel="noreferrer">My project <i class="ri-arrow-right-up-line"></i></a>
+</article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="year"></span> Vicarinda. All right reserved</p></footer>
+
+  <dialog id="articleDialog" class="article-dialog">
+    <button id="closeArticle" class="close-button" aria-label="Close article"><i class="ri-close-line"></i></button>
+    <article id="articleContent"></article>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

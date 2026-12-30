@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="920" viewBox="0 0 800 920">
+<rect width="800" height="920" fill="#f5b17f"/>
+<circle cx="400" cy="330" r="145" fill="#fff0e5" opacity=".85"/>
+<path d="M145 850c25-210 135-310 255-310s230 100 255 310" fill="#fff0e5" opacity=".85"/>
+<text x="400" y="895" text-anchor="middle" font-family="Arial" font-size="26" fill="#8a4822">Replace with your photo</text>
+</svg>

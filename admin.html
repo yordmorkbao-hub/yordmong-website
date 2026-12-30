@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Vicarinda</title><link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+</head>
+<body>
+  <header class="navbar"><a class="brand" href="index.html">Vicarinda<span>.</span></a><nav><a href="index.html">View website</a></nav></header>
+  <main class="admin-wrap">
+    <p class="eyebrow">PRIVATE CONTENT MANAGEMENT</p><h1>Blog dashboard</h1>
+    <section id="loginPanel" class="panel">
+      <h2>Admin login</h2>
+      <p class="status">Sign in with the email and password you create in Supabase Authentication.</p>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username">
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+      <button id="loginButton" class="action-button">Log in</button><p id="loginStatus" class="status"></p>
+    </section>
+    <section id="editorPanel" class="panel" hidden>
+      <div class="admin-post"><strong>Create or edit a blog</strong><button id="logoutButton">Log out</button></div>
+      <form id="blogForm">
+        <input id="postId" type="hidden">
+        <label for="title">Blog title</label><input id="title" required maxlength="160">
+        <label for="summary">Short description</label><textarea id="summary" required style="min-height:85px"></textarea>
+        <label for="content">Full article</label><textarea id="content" required placeholder="Write your article here..."></textarea>
+        <label for="image">Featured picture (optional)</label><input id="image" type="file" accept="image/*">
+        <label><input id="published" type="checkbox" checked style="width:auto"> Publish this blog</label>
+        <button class="action-button" type="submit">Save blog</button>
+        <button class="action-button secondary-button" id="clearButton" type="button">Clear form</button>
+        <p id="editorStatus" class="status"></p>
+      </form>
+      <h2>Your blogs</h2><div id="postList"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="admin.js"></script>
+</body></html>
