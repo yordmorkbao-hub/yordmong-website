@@ -1,5 +1,5 @@
 const hasConfig = window.SUPABASE_URL && window.SUPABASE_ANON_KEY &&
-  !window.SUPABASE_URL.startsWith("YOUR_") && !window.SUPABASE_ANON_KEY.startsWith("YOUR_");
+  !window.SUPABASE_URL.startsWith("sb_publishable_ZGGAVte90NMYumkL_d0PSg_27wJM_J_") && !window.SUPABASE_ANON_KEY.startsWith("sb_publishable_ZGGAVte90NMYumkL_d0PSg_27wJM_J_");
 const db = hasConfig ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
 
 document.getElementById("year").textContent = new Date().getFullYear();
