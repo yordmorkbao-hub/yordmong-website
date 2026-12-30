@@ -408,6 +408,38 @@ textarea { min-height:170px; resize:vertical; }
 .status { color:var(--muted); font-size:.92rem; min-height:24px; }
 .admin-post { display:flex; justify-content:space-between; gap:15px; align-items:center; border-top:1px solid var(--line); padding:13px 0; }
 .admin-post button { border:1px solid var(--line); background:transparent; color:var(--text); border-radius:7px; padding:7px 10px; cursor:pointer; }
+
+/* Make sure hidden sections really disappear */
+[hidden] {
+  display: none !important;
+}
+
+/* Article bottom button */
+.article-page .back-button {
+  margin-top: 45px;
+  margin-bottom: 20px;
+}
+
+/* Keep article lists in their correct order */
+.article-page .article-body ol {
+  list-style-type: decimal;
+  padding-left: 35px;
+  margin: 18px 0;
+}
+
+.article-page .article-body ul {
+  list-style-type: disc;
+  padding-left: 35px;
+  margin: 18px 0;
+}
+
+.article-page .article-body li {
+  display: list-item;
+  padding-left: 5px;
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+
 @media (max-width:760px) {
   .navbar { height:68px; padding:0 5%; } nav { gap:15px; font-size:.85rem; }
   .section-wrap { width:90%; }
