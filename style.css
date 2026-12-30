@@ -264,7 +264,7 @@ h1 {
 
 .project-grid { 
   grid-template-columns:repeat(3,minmax(0,1fr)); 
-  max-width:1000px; 
+  max-width:1600px; 
   margin:auto; 
 }
 
@@ -275,8 +275,8 @@ h1 {
 }
 
 .project-card img {
-    width: 200%;
-    height: 200px;
+    width: 300%;
+    height: 100px;
     object-fit: cover;
     border-radius: 12px;
 }
