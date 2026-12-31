@@ -54,6 +54,45 @@ const paragraphShadingFormat = new Parchment.Attributor.Style(
 
 Quill.register(lineHeightFormat, true);
 Quill.register(paragraphSpacingFormat, true);
+// Register paragraph formatting tools
+const Parchment = Quill.import("parchment");
+
+const lineHeightFormat = new Parchment.StyleAttributor(
+  "lineheight",
+  "line-height",
+  {
+    scope: Parchment.Scope.BLOCK,
+    whitelist: ["1", "1.15", "1.5", "1.75", "2"]
+  }
+);
+
+const paragraphSpacingFormat = new Parchment.StyleAttributor(
+  "paragraphspacing",
+  "margin-bottom",
+  {
+    scope: Parchment.Scope.BLOCK,
+    whitelist: ["0px", "8px", "12px", "16px", "24px", "32px"]
+  }
+);
+
+const paragraphShadingFormat = new Parchment.StyleAttributor(
+  "paragraphshading",
+  "background-color",
+  {
+    scope: Parchment.Scope.BLOCK,
+    whitelist: [
+      "#ffffff",
+      "#f1f5f9",
+      "#fef3c7",
+      "#dcfce7",
+      "#dbeafe",
+      "#fce7f3"
+    ]
+  }
+);
+
+Quill.register(lineHeightFormat, true);
+Quill.register(paragraphSpacingFormat, true);
 Quill.register(paragraphShadingFormat, true);
 
 // Connect the rich text editor
