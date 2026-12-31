@@ -53,7 +53,6 @@ const paragraphShadingFormat = new Parchment.Attributor.Style(
 );
 
 Quill.register(lineHeightFormat, true);
-Quill.register(paragraphSpacingFormat, true);
 // Register paragraph formatting tools
 const Parchment = Quill.import("parchment");
 
