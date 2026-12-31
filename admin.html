@@ -1,119 +1,257 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin | Vicarinda</title><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin | Vicarinda</title>
+
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 </head>
+
 <body>
-  <header class="navbar"><a class="brand" href="index.html">Vicarinda<span>.</span></a><nav><a href="index.html">View website</a></nav></header>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">Vicarinda<span>.</span></a>
+    <nav>
+      <a href="index.html">View website</a>
+    </nav>
+  </header>
+
   <main class="admin-wrap">
-    <p class="eyebrow">PRIVATE CONTENT MANAGEMENT</p><h1>Blog dashboard</h1>
+
+    <p class="eyebrow">PRIVATE CONTENT MANAGEMENT</p>
+    <h1>Blog dashboard</h1>
+
+    <!-- ADMIN LOGIN -->
+
     <section id="loginPanel" class="panel">
+
       <h2>Admin login</h2>
-      <p class="status">Sign in with the email and password you create in Supabase Authentication.</p>
-      <label for="email">Email</label><input id="email" type="email" autocomplete="username">
-      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
-      <button id="loginButton" class="action-button">Log in</button><p id="loginStatus" class="status"></p>
+
+      <p class="status">
+        Sign in with the email and password you create in Supabase Authentication.
+      </p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password">
+
+      <button id="loginButton" class="action-button" type="button">
+        Log in
+      </button>
+
+      <p id="loginStatus" class="status"></p>
+
     </section>
-    
-<section id="editorPanel" class="panel" hidden>
-  <div class="admin-post">
-    <strong>Create or edit a blog</strong>
-    <button id="logoutButton" type="button">Log out</button>
-  </div>
 
-  <form id="blogForm">
-    <input id="postId" type="hidden">
+    <!-- BLOG EDITOR -->
 
-    <label for="title">Blog title</label>
-    <input id="title" required maxlength="160">
+    <section id="editorPanel" class="panel" hidden>
 
-    <label for="summary">Short description</label>
-    <textarea id="summary" required></textarea>
+      <div class="admin-post">
+        <strong>Create or edit a blog</strong>
+        <button id="logoutButton" type="button">Log out</button>
+      </div>
 
-    <label for="content">Full article</label>
+      <form id="blogForm">
 
-    <div id="toolbar">
-      <span class="ql-formats">
-        <select class="ql-font"></select>
-        <select class="ql-size">
-          <option value="small"></option>
-          <option selected></option>
-          <option value="large"></option>
-          <option value="huge"></option>
-        </select>
-      </span>
+        <input id="postId" type="hidden">
 
-      <span class="ql-formats">
-        <button class="ql-bold"></button>
-        <button class="ql-italic"></button>
-        <button class="ql-underline"></button>
-        <button class="ql-strike"></button>
-      </span>
+        <label for="title">Blog title</label>
+        <input id="title" required maxlength="160">
 
-      <span class="ql-formats">
-        <select class="ql-color"></select>
-        <select class="ql-background"></select>
-      </span>
+        <label for="summary">Short description</label>
+        <textarea id="summary" required></textarea>
 
-      <span class="ql-formats">
-        <select class="ql-header">
-          <option selected></option>
-          <option value="1"></option>
-          <option value="2"></option>
-          <option value="3"></option>
-        </select>
-      </span>
+        <label for="content">Full article</label>
 
-      <span class="ql-formats">
-        <button class="ql-list" value="ordered"></button>
-        <button class="ql-list" value="bullet"></button>
-        <button class="ql-indent" value="-1"></button>
-        <button class="ql-indent" value="+1"></button>
-      </span>
+        <!-- EDITOR TOOLBAR -->
 
-      <span class="ql-formats">
-        <select class="ql-align"></select>
-        <button class="ql-blockquote"></button>
-        <button class="ql-code-block"></button>
-      </span>
+        <div id="toolbar">
 
-      <span class="ql-formats">
-        <button class="ql-link"></button>
-        <button class="ql-clean"></button>
-      </span>
-    </div>
+          <!-- FONT FAMILY AND SIZE -->
 
-    <div id="editor"></div>
+          <span class="ql-formats">
+            <select class="ql-font">
+              <option selected></option>
+              <option value="serif"></option>
+              <option value="monospace"></option>
+            </select>
 
-    <textarea id="content" hidden></textarea>
+            <select class="ql-size">
+              <option value="small"></option>
+              <option selected></option>
+              <option value="large"></option>
+              <option value="huge"></option>
+            </select>
+          </span>
 
-    <label for="image">Featured picture (optional)</label>
-    <input id="image" type="file" accept="image/*">
+          <!-- TEXT FORMATTING -->
 
-    <label>
-      <input id="published" type="checkbox" checked style="width:auto">
-      Publish this blog
-    </label>
+          <span class="ql-formats">
+            <button class="ql-bold" title="Bold"></button>
+            <button class="ql-italic" title="Italic"></button>
+            <button class="ql-underline" title="Underline"></button>
+            <button class="ql-strike" title="Strikethrough"></button>
+            <button class="ql-script" value="sub" title="Subscript"></button>
+            <button class="ql-script" value="super" title="Superscript"></button>
+          </span>
 
-    <button class="action-button" type="submit">Save blog</button>
-    <button class="action-button secondary-button" id="clearButton" type="button">
-      Clear form
-    </button>
+          <!-- TEXT COLORS -->
 
-    <p id="editorStatus" class="status"></p>
-  </form>
+          <span class="ql-formats">
+            <select class="ql-color" title="Font color"></select>
+            <select class="ql-background" title="Highlight color"></select>
+          </span>
 
-  <h2>Your blogs</h2>
-  <div id="postList"></div>
-</section>
+          <!-- HEADINGS -->
+
+          <span class="ql-formats">
+            <select class="ql-header" title="Heading">
+              <option selected></option>
+              <option value="1"></option>
+              <option value="2"></option>
+              <option value="3"></option>
+              <option value="4"></option>
+              <option value="5"></option>
+              <option value="6"></option>
+            </select>
+          </span>
+
+          <!-- PARAGRAPH ALIGNMENT -->
+
+          <span class="ql-formats">
+            <select class="ql-align" title="Text alignment">
+              <option selected></option>
+              <option value="center"></option>
+              <option value="right"></option>
+              <option value="justify"></option>
+            </select>
+
+            <button class="ql-indent" value="-1" title="Decrease indent"></button>
+            <button class="ql-indent" value="+1" title="Increase indent"></button>
+          </span>
+
+          <!-- LISTS -->
+
+          <span class="ql-formats">
+            <button class="ql-list" value="ordered" title="Numbered list"></button>
+            <button class="ql-list" value="bullet" title="Bulleted list"></button>
+            <button class="ql-list" value="check" title="Checklist"></button>
+          </span>
+
+          <!-- PARAGRAPH STYLE -->
+
+          <span class="ql-formats">
+            <button class="ql-blockquote" title="Blockquote"></button>
+            <button class="ql-code-block" title="Code block"></button>
+            <button class="ql-direction" value="rtl" title="Text direction"></button>
+          </span>
+
+          <!-- LINKS AND MEDIA -->
+
+          <span class="ql-formats">
+            <button class="ql-link" title="Insert link"></button>
+            <button class="ql-image" title="Insert image"></button>
+            <button class="ql-video" title="Insert video"></button>
+          </span>
+
+          <!-- EXTRA EDITING TOOLS -->
+
+          <span class="ql-formats">
+            <button type="button" id="undoButton" title="Undo">
+              <i class="ri-arrow-go-back-line"></i>
+            </button>
+
+            <button type="button" id="redoButton" title="Redo">
+              <i class="ri-arrow-go-forward-line"></i>
+            </button>
+
+            <button class="ql-clean" title="Clear formatting"></button>
+          </span>
+
+          <!-- ADDITIONAL TOOLS -->
+
+          <span class="ql-formats">
+            <button type="button" id="lineSpacingButton" title="Line spacing">
+              <i class="ri-line-height"></i>
+            </button>
+
+            <button type="button" id="paragraphSpacingButton" title="Paragraph spacing">
+              <i class="ri-paragraph"></i>
+            </button>
+
+            <button type="button" id="shadingButton" title="Paragraph shading">
+              <i class="ri-paint-fill"></i>
+            </button>
+
+            <button type="button" id="tableButton" title="Insert table">
+              <i class="ri-table-line"></i>
+            </button>
+          </span>
+
+        </div>
+
+        <!-- ARTICLE WRITING AREA -->
+
+        <div id="editor"></div>
+
+        <textarea id="content" hidden></textarea>
+
+        <!-- FEATURED IMAGE -->
+
+        <label for="image">Featured picture (optional)</label>
+        <input id="image" type="file" accept="image/*">
+
+        <!-- PUBLISH OPTION -->
+
+        <label>
+          <input id="published" type="checkbox" checked style="width:auto">
+          Publish this blog
+        </label>
+
+        <!-- SAVE AND CLEAR -->
+
+        <button class="action-button" type="submit">
+          Save blog
+        </button>
+
+        <button
+          class="action-button secondary-button"
+          id="clearButton"
+          type="button"
+        >
+          Clear form
+        </button>
+
+        <p id="editorStatus" class="status"></p>
+
+      </form>
+
+      <!-- EXISTING BLOG POSTS -->
+
+      <h2>Your blogs</h2>
+
+      <div id="postList"></div>
+
+    </section>
 
   </main>
+
+  <!-- JAVASCRIPT LIBRARIES -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-<script src="config.js"></script>
-<script src="admin.js"></script>
-</body></html>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
