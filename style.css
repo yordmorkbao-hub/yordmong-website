@@ -1,4 +1,10 @@
-
+@font-face {
+  font-family: "AJKunheing";
+  src: url("fonts/A J Kunheing E-T-M 05.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }
